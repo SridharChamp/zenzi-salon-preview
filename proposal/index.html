@@ -62,7 +62,7 @@ tr.total td.n{color:var(--terra);font-size:19px}
 .sign div{border-top:1.5px solid var(--ink);padding-top:8px;font-size:14px;margin-top:46px}
 .tools{max-width:880px;margin:16px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--soft)}
 .tools button{background:var(--terra);color:#fff;border:0;border-radius:3px;padding:10px 16px;font:700 14px "DM Sans",sans-serif;cursor:pointer;min-height:44px}
-@media(max-width:700px){.parties,.summary,.two,.sign{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}table{font-size:13.5px}th,td{padding:8px 5px}.page{margin:0}.scope thead{display:none}.scope tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.scope td{border:0;padding:4px 0}.scope td.n{text-align:left}.scope td.n::before{content:"Amount: ";color:var(--soft);font-weight:400}}
+@media(max-width:700px){.parties,.summary,.two,.sign{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}table{font-size:13.5px}th,td{padding:8px 5px}.page{margin:0}.scope thead{display:none}.scope tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.scope td{border:0;padding:4px 0}.scope td.n{text-align:left}}
 @media print{body{background:#fff}.page{margin:0;box-shadow:none;max-width:none;padding:0}.tools{display:none}.fill{border:0;padding:0}.fill:empty::before{content:""}h2{break-after:avoid}tr,.box{break-inside:avoid}.big{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:15mm}}
 </style>
 </head>
@@ -128,7 +128,7 @@ tr.total td.n{color:var(--terra);font-size:19px}
 <h2>2. What we will change</h2>
 <div class="scroll">
 <table class="scope">
-  <thead><tr><th style="width:28%">Area</th><th>Outcome</th><th class="n">Amount (₹)</th></tr></thead>
+  <thead><tr><th style="width:28%">Area</th><th>Outcome</th></tr></thead>
   <tbody id="scope"></tbody>
 </table>
 </div>
@@ -206,9 +206,9 @@ tr.total td.n{color:var(--terra);font-size:19px}
   const inr=n=>"₹"+n.toLocaleString("en-IN");
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let hrs=0;
-  const body=scope.map(([a,d,h])=>{hrs+=h;return `<tr><td><div class="area">${esc(a)}</div></td><td>${esc(d)}</td><td class="n">${(h*RATE).toLocaleString("en-IN")}</td></tr>`}).join("");
+  const body=scope.map(([a,d,h])=>{hrs+=h;return `<tr><td><div class="area">${esc(a)}</div></td><td>${esc(d)}</td></tr>`}).join("");
   const total=hrs*RATE;
-  document.getElementById("scope").innerHTML=body+`<tr class="total"><td colspan="2">Total, fixed price</td><td class="n">${inr(total)}</td></tr>`;
+  document.getElementById("scope").innerHTML=body+`<tr class="total"><td>Total, fixed price</td><td class="n">${inr(total)}</td></tr>`;
   document.getElementById("bigTotal").textContent=inr(total);
   const adv=Math.round(total*.5);
   document.getElementById("pay").innerHTML=`<tr><td>50% advance, on signing</td><td class="n">${inr(adv)}</td></tr><tr><td>50% on handover, when the revamped site is live</td><td class="n">${inr(total-adv)}</td></tr><tr class="total"><td>Total</td><td class="n">${inr(total)}</td></tr>`;
