@@ -259,6 +259,8 @@
     const cur = $("#curtain");
     if (!first && !reduce) { cur.className = "curtain cover"; await wait(520); }
     setMenu(false);
+    if ($("#drawer").classList.contains("open")) $("#drawerClose").click();
+    $$("dialog[open]").forEach(d => d.close());
     cleanup.forEach(f => f()); cleanup = [];
     window.scrollTo(0, 0);
     app.classList.remove("enter");
@@ -269,7 +271,7 @@
     $$(".nav a, .sheet nav a").forEach(a => { const k = (a.getAttribute("href") || "").replace("#/", "").split("?")[0]; const on = k === (r.parts[0] || "") && !a.classList.contains("btn"); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     headerState();
     mount();
-    $("#notesN").textContent = notesFor().length;
+    $("#notesN").textContent = $("#notesNM").textContent = notesFor().length;
     await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
     app.classList.add("enter");
     if (!first) { cur.className = "curtain uncover"; const h = $("h1", app); if (h) h.focus({ preventScroll: true }); }
@@ -474,10 +476,11 @@
         $("#drawerList").innerHTML = notesFor().map((n, i) => `<li class="${n.kind}" style="--i:${i}"><span>${n.kind === "fix" ? "Fixed in live content" : "New"}</span>${esc(n.t)}</li>`).join("");
         $("#drawerSrc").textContent = `${D.source === "live" ? "Read live from zenzisalon.com" : "From the saved copy of zenzisalon.com"} · ${D.services.length} services, ${D.home.reviews.length} reviews, ${D.gallery.items.length} gallery photos · old site last edited ${new Date(D.latest).toLocaleDateString("en-IN", { dateStyle: "medium" })}.`;
       }
-      dr.classList.toggle("open", o); scrim.classList.toggle("on", o); btn.setAttribute("aria-expanded", o);
-      if (o) $("#drawerClose").focus(); else btn.focus({ preventScroll: true });
+      dr.classList.toggle("open", o); scrim.classList.toggle("on", o); btn.setAttribute("aria-expanded", o); $("#notesBtnM").setAttribute("aria-expanded", o);
+      if (o) $("#drawerClose").focus(); else opener.focus({ preventScroll: true });
     };
-    btn.addEventListener("click", () => openD(!dr.classList.contains("open")));
+    let opener = btn;
+    [btn, $("#notesBtnM")].forEach(b => b.addEventListener("click", () => { opener = b; setMenu(false); openD(!dr.classList.contains("open")); }));
     $("#drawerClose").addEventListener("click", () => openD(false));
     scrim.addEventListener("click", () => openD(false));
     addEventListener("keydown", e => { if (e.key === "Escape") { if (dr.classList.contains("open")) openD(false); setMenu(false); } });
