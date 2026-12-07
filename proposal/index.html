@@ -64,11 +64,13 @@ tr.total td.n{color:var(--terra);font-size:19px}
 .tools button{background:var(--terra);color:#fff;border:0;border-radius:3px;padding:10px 16px;font:700 14px "DM Sans",sans-serif;cursor:pointer;min-height:44px}
 @media(max-width:700px){.parties,.summary,.two,.sign{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}table{font-size:13.5px}th,td{padding:8px 5px}.page{margin:0}.scope thead{display:none}.scope tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.scope td{border:0;padding:4px 0}.scope td.n{text-align:left}}
 @media print{
-  @page{size:A4;margin:13mm 14mm}
+  /* zero page margin: browsers then have no room to print their date, title, URL and page-number header/footer */
+  @page{size:A4;margin:0}
   html,body{background:#fff}
   body{font-size:12.5px;line-height:1.5}
   .tools{display:none}
-  .page{margin:0;box-shadow:none;max-width:none;padding:0}
+  .page{margin:0;box-shadow:none;max-width:none;padding:13mm 14mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .pb{break-before:page;border-top:0;margin-top:0;padding-top:0}
   .scroll{overflow:visible}
   .head{padding-bottom:12px;border-bottom-width:3px}
   .meta{font-size:12px}
@@ -171,7 +173,7 @@ tr.total td.n{color:var(--terra);font-size:19px}
 </table>
 </div>
 
-<h2>3. Not included</h2>
+<h2 class="pb">3. Not included</h2>
 <div class="two">
   <div class="box">
     <h3>Outside this project</h3>
