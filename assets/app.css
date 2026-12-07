@@ -208,8 +208,8 @@ body:has(#book) .page-hero .eyebrow{color:var(--tan)}
 .src i.live{background:#2e8b57;animation:pulse 2.4s infinite}
 .review-pill button b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--terra);font-size:12px;margin-left:6px}
 .scrim{position:fixed;inset:0;background:rgba(31,25,21,.35);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--paper);z-index:71;box-shadow:-20px 0 50px rgba(31,25,21,.18);transform:translateX(102%);transition:transform .45s var(--ease-drawer);display:flex;flex-direction:column;padding:24px;overflow-y:auto}
-.drawer.open{transform:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--paper);z-index:71;box-shadow:-20px 0 50px rgba(31,25,21,.18);transform:translateX(102%);visibility:hidden;transition:transform .45s var(--ease-drawer),visibility 0s linear .45s;display:flex;flex-direction:column;padding:24px;overflow-y:auto}
+.drawer.open{transform:none;visibility:visible;transition:transform .45s var(--ease-drawer),visibility 0s}
 .drawer.open~.scrim,.scrim:has(~.drawer.open){opacity:1;pointer-events:auto}
 .dr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .dr-head h2{font-size:26px}
