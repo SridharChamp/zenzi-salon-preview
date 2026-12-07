@@ -54,7 +54,6 @@ td li{margin-bottom:3px}
 .now{color:#a4342a}
 tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700;font-size:16px}
 tr.total td.n{color:var(--terra);font-size:19px}
-tr.gst td{border-bottom:0;color:var(--soft);font-size:14px;padding-top:2px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .box{border:1px solid var(--line);border-radius:4px;padding:14px 16px}
 .box h3{margin-bottom:8px}
@@ -99,7 +98,6 @@ tr.gst td{border-bottom:0;color:var(--soft);font-size:14px;padding-top:2px}
     <span class="fill" contenteditable="true" id="fromName" data-ph="Your name or business name"></span>
     <span class="fill" contenteditable="true" id="fromPhone" data-ph="Phone / WhatsApp"></span>
     <span class="fill" contenteditable="true" id="fromEmail" data-ph="Email"></span>
-    <span class="fill" contenteditable="true" id="fromGst" data-ph="GSTIN (if registered)"></span>
   </div>
 </section>
 
@@ -110,7 +108,7 @@ tr.gst td{border-bottom:0;color:var(--soft);font-size:14px;padding-top:2px}
     <p>We will improve your existing WordPress website rather than replace it. The work fixes the problems customers face today, refreshes the design within the Zenzi brand, makes booking simpler, and makes the site faster and easier to find on Google.</p>
     <p class="soft" style="margin:0">Your website, hosting and domain stay exactly where they are. No new monthly costs are added.</p>
   </div>
-  <div class="big"><span>Fixed price</span><b id="bigTotal">₹63,000</b><span id="bigGst">+ GST · delivered within 30 days</span></div>
+  <div class="big"><span>Fixed price</span><b id="bigTotal">₹63,000</b><span id="bigGst">Delivered within 30 days</span></div>
 </div>
 <div class="figs">
   <div><b>30 days</b>from start to handover</div>
@@ -178,7 +176,7 @@ tr.gst td{border-bottom:0;color:var(--soft);font-size:14px;padding-top:2px}
 </table>
 </div>
 <ul>
-  <li>Fixed price for the scope in section 2, in Indian Rupees. GST is added at 18% if applicable.</li>
+  <li>Fixed price for the scope in section 2, in Indian Rupees.</li>
   <li>Delivery within <b>30 days</b> of receiving the advance and the access listed in section 4. Delays in content or approvals extend the date by the same amount.</li>
   <li>Includes 2 rounds of design changes. Additional work outside this scope is agreed in writing first.</li>
   <li>A full backup of the website is taken before any change, so the site can be restored if needed.</li>
@@ -248,13 +246,13 @@ tr.gst td{border-bottom:0;color:var(--soft);font-size:14px;padding-top:2px}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let hrs=0;
   const body=scope.map(([a,n,ch,h])=>{hrs+=h;return `<tr><td><div class="area">${esc(a)}${n?`<small>${esc(n)}</small>`:""}</div></td><td><ul>${ch.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></td><td class="n">${(h*RATE).toLocaleString("en-IN")}</td></tr>`}).join("");
-  const total=hrs*RATE,gst=Math.round(total*.18);
-  document.getElementById("scope").innerHTML=body+`<tr class="total"><td colspan="2">Total, fixed price (excluding GST)</td><td class="n">${inr(total)}</td></tr><tr class="gst"><td colspan="2">With GST at 18%, if applicable</td><td class="n">${inr(total+gst)}</td></tr>`;
+  const total=hrs*RATE;
+  document.getElementById("scope").innerHTML=body+`<tr class="total"><td colspan="2">Total, fixed price</td><td class="n">${inr(total)}</td></tr>`;
   document.getElementById("bigTotal").textContent=inr(total);
   const adv=Math.round(total*.5);
-  document.getElementById("pay").innerHTML=`<tr><td>50% advance, on signing</td><td class="n">${inr(adv)}</td></tr><tr><td>50% on handover, when the revamped site is live</td><td class="n">${inr(total-adv)}</td></tr><tr class="total"><td>Total (excluding GST)</td><td class="n">${inr(total)}</td></tr>`;
-  document.getElementById("adv").textContent=inr(adv)+" (+ GST if applicable)";
-  const ids=["fromName","fromPhone","fromEmail","fromGst"];
+  document.getElementById("pay").innerHTML=`<tr><td>50% advance, on signing</td><td class="n">${inr(adv)}</td></tr><tr><td>50% on handover, when the revamped site is live</td><td class="n">${inr(total-adv)}</td></tr><tr class="total"><td>Total</td><td class="n">${inr(total)}</td></tr>`;
+  document.getElementById("adv").textContent=inr(adv);
+  const ids=["fromName","fromPhone","fromEmail"];
   const signFrom=()=>{const n=document.getElementById("fromName").textContent.trim();document.getElementById("signFrom").textContent=n?"For "+n:"For the web developer"};
   ids.forEach(id=>{const el=document.getElementById(id);try{const v=localStorage.getItem("zq_"+id);if(v)el.textContent=v}catch(e){}
     el.addEventListener("input",()=>{try{localStorage.setItem("zq_"+id,el.textContent)}catch(e){}signFrom()})});
