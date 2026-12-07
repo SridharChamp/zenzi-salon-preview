@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zenzi Proposal and Quote</title>
+<title>Zenzi Scope and Quote</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a formal proposal and quote the owner compares and signs
-   IDEA a printed A4 document on Zenzi letterhead with three plans side by side, like a salon package card
-   PICTURE the three plan cards with price, then the feature grid and one quote matrix across all plans
-   COLOUR white paper, near-black ink, Zenzi tan #BE9878 rules; plan colours walnut, terracotta, near-black
+/* VOICE work: a formal scope of work and quote the owner reads and signs
+   IDEA a printed A4 document on Zenzi letterhead, organised like a salon service menu: each area, what changes, what it costs
+   PICTURE the scope table itself, area by area, ending in one total
+   COLOUR white paper, near-black ink, Zenzi tan #BE9878 rules, terracotta #9B5537 for the total
    TYPE Marcellus headings + DM Sans text
-   LAYOUT one A4-width column; three plan cards in a row, stacked on phones; page breaks set for PDF */
-:root{color-scheme:light;--bg:#efe9e3;--paper:#fff;--ink:#1f1915;--soft:#5d5249;--line:#e3d8ce;--tan:#be9878;--tanfield:#f6efe8;--terra:#9b5537;--ok:#2e6b3f;--c1:#7a6352;--c2:#9b5537;--c3:#1f1915}
+   LAYOUT one A4-width column on every screen; page breaks set for PDF */
+:root{color-scheme:light;--bg:#efe9e3;--paper:#fff;--ink:#1f1915;--soft:#5d5249;--line:#e3d8ce;--tan:#be9878;--tanfield:#f6efe8;--terra:#9b5537;--ok:#2e6b3f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-.page{max-width:940px;margin:24px auto;background:var(--paper);padding:clamp(22px,5vw,56px);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.page{max-width:880px;margin:24px auto;background:var(--paper);padding:clamp(22px,5vw,56px);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.12;margin:0}
 h1{font-size:clamp(30px,4.6vw,42px)}
 h2{font-size:clamp(23px,3vw,28px);margin:34px 0 10px;padding-top:14px;border-top:2px solid var(--tan)}
 h3{font-size:19px;margin:0 0 4px}
 p{margin:0 0 10px}
-ul,ol{margin:0 0 10px;padding-left:20px}
+ul{margin:0 0 10px;padding-left:20px}
 li{margin-bottom:5px}
 .soft{color:var(--soft)}
 .head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;padding-bottom:18px;border-bottom:4px solid var(--tan)}
@@ -35,53 +35,36 @@ li{margin-bottom:5px}
 .parties h3{font-family:"DM Sans";font-weight:700;font-size:13.5px;color:var(--terra);margin-bottom:6px}
 .fill{border:1.5px dashed var(--terra);border-radius:3px;padding:2px 6px;display:block;margin-bottom:4px;min-height:1.6em;outline:none}
 .fill:empty::before{content:attr(data-ph);color:#a8988b}
-/* plan cards */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
-.plan{border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.plan .top{padding:14px 16px;color:#fff}
-.plan .top small{display:block;font-size:13px;opacity:.92;font-weight:700}
-.plan .top h3{font-size:20px;color:#fff;min-height:2.3em}
-.plan .price{font-family:Marcellus,serif;font-size:clamp(28px,3.4vw,34px);line-height:1.1;white-space:nowrap;margin-top:4px}
-.plan .price span{display:block;font-family:"DM Sans";font-size:13px;opacity:.9}
-.plan .body{padding:12px 16px;font-size:14px;flex:1;display:flex;flex-direction:column;gap:8px}
-.plan dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0}
-.plan dt{color:var(--soft)}
-.plan dd{margin:0;font-weight:500}
-.rec{display:inline-block;background:#fff;color:var(--c2);font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;margin-left:6px}
+.summary{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:center;margin-top:18px}
+.big{background:var(--ink);color:#fff;padding:20px;border-radius:4px}
+.big span{display:block;font-size:14px;color:#d8cabd}
+.big b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:clamp(34px,5vw,44px);line-height:1.15;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.figs div{border-top:2px solid var(--ink);padding-top:6px;font-size:13.5px;color:var(--soft)}
+.figs b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:26px;color:var(--ink);line-height:1.2}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{border-bottom:2px solid var(--ink);font-size:13.5px}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td.c,th.c{text-align:center}
-td small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
-.y{color:var(--ok);font-weight:700}
-.x{color:#a8988b}
-th.p1{color:var(--c1)}th.p2{color:var(--c2)}th.p3{color:var(--c3)}
-tr.sub td{border-top:2px solid var(--ink);font-weight:700}
-tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700;font-size:15.5px}
-tr.total td.n{color:var(--terra);font-size:17px}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
-.how div{border:1px solid var(--line);border-top:4px solid var(--tan);border-radius:3px;padding:12px 14px;font-size:14.5px}
-.how .h1{border-top-color:var(--c1)}.how .h2{border-top-color:var(--c2)}.how .h3{border-top-color:var(--c3)}
-.pay{display:flex;height:40px;border-radius:4px;overflow:hidden;margin:6px 0 12px;color:#fff;font-size:13px;font-weight:700}
-.pay div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;line-height:1.2}
-.weeks{display:grid;gap:6px;margin:6px 0 14px}
-.weeks div{background:var(--tanfield);border-top:4px solid var(--tan);padding:9px;font-size:13.5px;border-radius:0 0 3px 3px}
-.weeks b{display:block;color:var(--terra)}
-.w4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.w5{grid-template-columns:repeat(5,minmax(0,1fr))}
-.w7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.area{font-family:Marcellus,serif;font-size:18px;line-height:1.2}
+.area small{display:block;font-family:"DM Sans";font-size:13px;color:var(--soft);margin-top:4px}
+td ul{margin:0;padding-left:18px}
+td li{margin-bottom:3px}
+.now{color:#a4342a}
+tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700;font-size:16px}
+tr.total td.n{color:var(--terra);font-size:19px}
+tr.gst td{border-bottom:0;color:var(--soft);font-size:14px;padding-top:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.box h3{margin-bottom:8px}
 .callout{background:var(--tanfield);border-left:4px solid var(--terra);padding:14px 16px;margin:12px 0;border-radius:0 4px 4px 0}
 .sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:20px}
 .sign div{border-top:1.5px solid var(--ink);padding-top:8px;font-size:14px;margin-top:46px}
-.choice{display:grid;gap:8px;margin:10px 0;font-size:15px}
-.box{display:inline-block;width:16px;height:16px;border:1.5px solid var(--ink);vertical-align:-3px;margin-right:8px}
-.tools{max-width:940px;margin:16px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--soft)}
+.tools{max-width:880px;margin:16px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--soft)}
 .tools button{background:var(--terra);color:#fff;border:0;border-radius:3px;padding:10px 16px;font:700 14px "DM Sans",sans-serif;cursor:pointer;min-height:44px}
-.pb{break-before:page}
-@media(max-width:760px){.parties,.plans,.how,.sign{grid-template-columns:minmax(0,1fr)}.plan .top h3{min-height:0}.w4,.w5,.w7{grid-template-columns:repeat(2,minmax(0,1fr))}.meta{text-align:left}table{font-size:13.5px}th,td{padding:7px 5px}.page{margin:0}}
-@media print{body{background:#fff}.page{margin:0;box-shadow:none;max-width:none;padding:0}.tools{display:none}.fill{border:0;padding:0}.fill:empty::before{content:""}h2{break-after:avoid}tr,.plan,.weeks div,.how div{break-inside:avoid}.plan .top,.pay,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:14mm}}
+@media(max-width:700px){.parties,.summary,.two,.sign{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}table{font-size:13.5px}th,td{padding:8px 5px}.page{margin:0}.scope thead{display:none}.scope tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.scope td{border:0;padding:4px 0}.scope td.n{text-align:left}.scope td.n::before{content:"Amount: ";color:var(--soft);font-weight:400}}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;max-width:none;padding:0}.tools{display:none}.fill{border:0;padding:0}.fill:empty::before{content:""}h2{break-after:avoid}tr,.box{break-inside:avoid}.big{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:15mm}}
 </style>
 </head>
 <body>
@@ -96,8 +79,8 @@ tr.total td.n{color:var(--terra);font-size:17px}
 <header class="head">
   <div class="logo">ZENZI<small>UNISEX SALON</small></div>
   <div class="meta">
-    <b>Website Redesign Proposal &amp; Quote</b><br>
-    Quote no. Q-ZENZI-2026-001<br>
+    <b>Website Revamp: Scope of Work &amp; Quote</b><br>
+    Quote no. Q-ZENZI-2026-002<br>
     Date: 7 December 2026<br>
     Valid until: 6 January 2027
   </div>
@@ -120,166 +103,90 @@ tr.total td.n{color:var(--terra);font-size:17px}
   </div>
 </section>
 
-<h1>A faster Zenzi website, in three plans to choose from</h1>
-<p style="margin-top:14px">We reviewed zenzisalon.com on 7 December 2026 and found 20 issues. Five of them affect customers directly: text copied from another salon ("Ivan Salon"), a broken email link, three conflicting phone numbers, a booking form that stops at 5 PM and offers only 9 of your 16 services, and a homepage whose first screen shows only the logo.</p>
-<p>Every plan fixes all of these with a new, fast website in the Zenzi brand, hosted on Amazon Web Services in Mumbai. The plans differ in two ways: whether your staff can update prices and offers themselves, and how bookings work.</p>
+<h1>Revamping zenzisalon.com for a better customer experience</h1>
 
-<div class="plans" id="planCards"></div>
-
-<h2>1. What we found</h2>
-<div class="scroll">
-<table>
-  <thead><tr><th>Problem on the current site</th><th>Effect on the business</th></tr></thead>
-  <tbody>
-    <tr><td>The Hair Colouring page names "Ivan Salon" twice (copied text)</td><td>Customers lose trust; Google may treat the page as duplicate content</td></tr>
-    <tr><td>The header email link goes to "ask@zezisalon.com", a misspelled address</td><td>Enquiries sent from that link never arrive</td></tr>
-    <tr><td>Three different phone numbers, with no outlet named</td><td>Calls reach the wrong branch, or customers give up</td></tr>
-    <tr><td>Booking times stop at 5 PM; 7 services, including bridal and groom packages, are missing</td><td>Evening and high-value bookings cannot be made online</td></tr>
-    <tr><td>The homepage loads 156 files: an unused online shop, two slideshow plugins, animations</td><td>Slow on mobile data, so visitors leave before the page loads</td></tr>
-    <tr><td>Some images load from the template seller's demo server</td><td>Images can disappear without warning</td></tr>
-    <tr><td>No outlet address, opening hours or phone details that Google can read; the homepage's main heading is the discount popup</td><td>Weaker showing in Google Maps and "salon near me" searches</td></tr>
-  </tbody>
-</table>
+<div class="summary">
+  <div>
+    <p>We will improve your existing WordPress website rather than replace it. The work fixes the problems customers face today, refreshes the design within the Zenzi brand, makes booking simpler, and makes the site faster and easier to find on Google.</p>
+    <p class="soft" style="margin:0">Your website, hosting and domain stay exactly where they are. No new monthly costs are added.</p>
+  </div>
+  <div class="big"><span>Fixed price</span><b id="bigTotal">₹63,000</b><span id="bigGst">+ GST · delivered within 30 days</span></div>
+</div>
+<div class="figs">
+  <div><b>30 days</b>from start to handover</div>
+  <div><b>10 areas</b>of the website improved</div>
+  <div><b>₹0</b>new monthly costs</div>
 </div>
 
-<h2>2. Included in every plan</h2>
+<h2>1. What we found on the current website</h2>
 <ul>
-  <li><b>A new website in the Zenzi brand:</b> Home, About, Franchise, Gallery, Contact, 2 outlet pages, 16 service pages and 4 policy pages, designed for phones first.</li>
-  <li><b>The urgent fixes on the current site in week 1:</b> the copied text, the email link and the phone numbers.</li>
-  <li><b>Call, WhatsApp and Directions buttons</b> that stay on screen on phones, one set for each outlet.</li>
-  <li><b>Original text</b> for every service page, replacing the copied content.</li>
-  <li><b>Google set-up:</b> business details (address, hours, phone) for each outlet, proper headings, descriptive image names, a clean sitemap, and redirects so existing Google links keep working.</li>
-  <li><b>Your current tracking carried over:</b> Google Analytics and the Meta Pixel.</li>
-  <li><b>Hosting on Amazon Web Services (Lightsail, Mumbai region)</b> with HTTPS security, backups and uptime monitoring.</li>
-  <li><b>A full handover:</b> every account in Zenzi's name, and all logins handed over.</li>
+  <li>The Hair Colouring page mentions <b>"Ivan Salon"</b> twice: text copied from another salon's website.</li>
+  <li>The email link in the header sends mail to <b>ask@zezisalon.com</b>, a misspelled address, so those enquiries are lost.</li>
+  <li><b>Three different phone numbers</b> appear, with no outlet named.</li>
+  <li>The booking form offers times only until <b>5 PM</b> (you are open until 9 PM) and only <b>9 of your 16 services</b>. Bridal and groom packages cannot be chosen.</li>
+  <li>The homepage's first screen shows only the logo, with no offer, services or Book button. Inner pages share one stock photo.</li>
+  <li>The homepage loads <b>156 files</b>, including an unused online shop, two slideshow plugins and animation effects, which makes it slow on mobile data.</li>
+  <li>Some images load from the template seller's demo server and could disappear without warning.</li>
+  <li>Google cannot read the outlet addresses, opening hours or phone numbers, and the homepage's main heading is the discount popup.</li>
 </ul>
 
-<h2>3. The three plans compared</h2>
+<h2>2. What we will change</h2>
+<p class="soft">Each area below lists the changes customers will see and the work involved.</p>
 <div class="scroll">
-<table>
-  <thead><tr><th>Feature</th><th class="c p1">Plan 1<br>Static</th><th class="c p2">Plan 2<br>Dynamic</th><th class="c p3">Plan 3<br>Dynamic + booking admin</th></tr></thead>
-  <tbody id="compare"></tbody>
+<table class="scope">
+  <thead><tr><th style="width:28%">Area</th><th>What changes</th><th class="n">Amount (₹)</th></tr></thead>
+  <tbody id="scope"></tbody>
 </table>
 </div>
-<div class="how">
-  <div class="h1"><h3>Plan 1: Static</h3>Services, prices and offers are built into the website. Your staff do not log in. To change a price or an offer, you message us and we update it, under the care plan or at the hourly rate. Customers book by tapping "Book on WhatsApp": they choose an outlet and a service, and WhatsApp opens with the message ready to send to that outlet.</div>
-  <div class="h2"><h3>Plan 2: Dynamic</h3>Your staff log in to an admin screen to change prices, durations, offers, opening hours and photos. The website updates within seconds of pressing Publish. Customers send a booking request (outlet, service, preferred date and time). The outlet gets it instantly on WhatsApp and by email, the customer gets a "request received" message, and staff call back to confirm.</div>
-  <div class="h3"><h3>Plan 3: Dynamic + booking admin</h3>Everything in Plan 2, plus real-time booking. Customers see only the times that are actually free and are confirmed instantly, with no double-bookings. WhatsApp and email confirmations and reminders go out automatically. Staff manage every booking on a live dashboard: walk-ins, cancellations and reschedules, for both outlets.</div>
+
+<h2>3. Not included</h2>
+<div class="two">
+  <div class="box">
+    <h3>Outside this project</h3>
+    <ul>
+      <li>Rebuilding the website on a new platform, or moving hosting</li>
+      <li>Real-time slot booking, online payments, or an online shop</li>
+      <li>Automatic WhatsApp messages through Meta's paid service (booking uses free WhatsApp chat links)</li>
+      <li>A professional photoshoot, paid advertising, or printed material</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>After handover</h3>
+    <ul>
+      <li>No monthly maintenance is included.</li>
+      <li>WordPress, theme and plugin updates, hosting renewals and backups remain with Zenzi or your hosting provider.</li>
+      <li>Any fault in our work reported within 15 days of handover is fixed free of charge.</li>
+      <li>Later changes can be quoted separately at ₹600 per hour.</li>
+    </ul>
+  </div>
 </div>
 
-<h2 class="pb">4. Quote</h2>
-<p class="soft">Priced by the work each part takes, at ₹600 per hour. Figures show hours for each plan; a dash means the work is not part of that plan.</p>
-<div class="scroll">
-<table>
-  <thead><tr><th>Work</th><th class="n p1">Plan 1</th><th class="n p2">Plan 2</th><th class="n p3">Plan 3</th></tr></thead>
-  <tbody id="matrix"></tbody>
-</table>
-</div>
-<p class="soft" id="upgrade"></p>
-
-<h3 style="margin-top:20px">Payment in three stages</h3>
-<p class="soft" style="margin:0">40% on signing · 30% when you approve the designs · 30% at launch</p>
-<div id="pays"></div>
-
-<h2>5. Timeline</h2>
-<p><b>Plan 1: about 4 weeks</b></p>
-<div class="weeks w4">
-  <div><b>Week 1</b>Urgent fixes; content; page plan</div>
-  <div><b>Week 2</b>Designs; your review</div>
-  <div><b>Week 3</b>Build all pages</div>
-  <div><b>Week 4</b>Google set-up, testing, launch</div>
-</div>
-<p><b>Plan 2: about 5 weeks</b></p>
-<div class="weeks w5">
-  <div><b>Week 1</b>Urgent fixes; content; page plan</div>
-  <div><b>Week 2</b>Designs; your review</div>
-  <div><b>Week 3</b>Pages, admin screen, booking form</div>
-  <div><b>Week 4</b>Content, Google, notifications</div>
-  <div><b>Week 5</b>Testing, launch, staff training</div>
-</div>
-<p><b>Plan 3: about 7 weeks</b></p>
-<div class="weeks w7">
-  <div><b>Week 1</b>Urgent fixes; content; plan</div>
-  <div><b>Week 2</b>Designs; your review</div>
-  <div><b>Week 3</b>Pages and admin screen</div>
-  <div><b>Week 4</b>Booking engine and database</div>
-  <div><b>Week 5</b>Staff dashboard; WhatsApp and email</div>
-  <div><b>Week 6</b>Content, Google, tracking</div>
-  <div><b>Week 7</b>Testing, launch, training</div>
-</div>
-<p class="soft">Your current website stays live until launch day. Timelines assume we receive the content in section 9 by the end of week 1 and, for Plans 2 and 3, WhatsApp template approval from Meta within a few days.</p>
-
-<h2>6. Monthly running costs (paid directly by you to the providers)</h2>
-<div class="scroll">
-<table>
-  <thead><tr><th>Service</th><th class="n p1">Plan 1</th><th class="n p2">Plan 2</th><th class="n p3">Plan 3</th></tr></thead>
-  <tbody>
-    <tr><td>Amazon Lightsail server, Mumbai<small>Plan 1: smallest server. Plan 2: 1 GB. Plan 3: 2 GB with the booking database.</small></td><td class="n">≈ ₹450</td><td class="n">≈ ₹630</td><td class="n">≈ ₹1,080</td></tr>
-    <tr><td>Backups (daily snapshots; nightly database copy for Plan 3)</td><td class="n">≈ ₹50</td><td class="n">≈ ₹100</td><td class="n">≈ ₹200</td></tr>
-    <tr><td>WhatsApp messages (Meta)<small>About ₹0.14 per automatic message, including GST; estimate for 900 bookings a month. Plan 1 uses free click-to-chat.</small></td><td class="n">Free</td><td class="n">≈ ₹250</td><td class="n">≈ ₹500</td></tr>
-    <tr><td>Email sending (Amazon SES)</td><td class="n">–</td><td class="n">≈ ₹10</td><td class="n">≈ ₹20</td></tr>
-    <tr><td>Admin screen (Sanity) and Cloudflare security</td><td class="n">Free</td><td class="n">Free</td><td class="n">Free</td></tr>
-    <tr><td>Domain renewal, zenzisalon.com (already paid by you)</td><td class="n">≈ ₹100</td><td class="n">≈ ₹100</td><td class="n">≈ ₹100</td></tr>
-    <tr class="sub"><td>Approximate total per month</td><td class="n">≈ ₹600</td><td class="n">≈ ₹1,100</td><td class="n">≈ ₹1,900</td></tr>
-  </tbody>
-</table>
-</div>
-<p class="soft">Estimates at $1 ≈ ₹90; foreign services may add 18% GST to the card bill. WhatsApp charges grow with bookings. Promotional WhatsApp messages to your customer list cost more (about ₹0.86 each) and are separate.</p>
-
-<h2>7. Monthly care plan (optional)</h2>
-<p>Zenzi has no in-house developer, so we recommend a care plan. It starts after the 30 days of free support that follow launch. With Plan 1, every price or offer change goes through us, so the Growth plan suits it best.</p>
-<div class="scroll">
-<table>
-  <thead><tr><th>Included</th><th class="c">Essential</th><th class="c">Growth</th></tr></thead>
-  <tbody>
-    <tr><td>Server security updates, backup checks, uptime monitoring and alerts</td><td class="c y">✓</td><td class="c y">✓</td></tr>
-    <tr><td>Fixes if the site or booking stops working</td><td class="c y">✓</td><td class="c y">✓</td></tr>
-    <tr><td>Edits and changes (prices, offers, text, photos, small additions)</td><td class="c">1 hour a month</td><td class="c">3 hours a month</td></tr>
-    <tr><td>Monthly report on visitors and bookings</td><td class="c x">–</td><td class="c y">✓</td></tr>
-    <tr><td>Response time</td><td class="c">2 working days</td><td class="c">1 working day</td></tr>
-  </tbody>
-</table>
-<table>
-  <thead><tr><th>Price per month</th><th class="c">Essential</th><th class="c">Growth</th></tr></thead>
-  <tbody>
-    <tr><td>Plan 1, static</td><td class="c">₹2,000</td><td class="c">₹3,500</td></tr>
-    <tr><td>Plan 2, dynamic</td><td class="c">₹2,500</td><td class="c">₹4,500</td></tr>
-    <tr><td>Plan 3, dynamic + booking admin</td><td class="c">₹3,500</td><td class="c">₹6,000</td></tr>
-  </tbody>
-</table>
-</div>
-<p class="soft">Billed monthly; cancel with 30 days' notice. Unused hours do not carry over. The care plan is separate from the running costs in section 6.</p>
-
-<h2>8. Optional add-ons</h2>
-<div class="scroll"><table><thead><tr><th>Add-on</th><th class="n">Amount (₹)</th></tr></thead><tbody id="addons"></tbody></table></div>
-
-<h2>9. Before we start, what we need from you</h2>
-<div class="callout"><b>Access to your accounts.</b> The current site was built by an outside company. Please confirm that you have, or can recover, the logins for the domain (zenzisalon.com), the current hosting, Google Analytics, Search Console, Google Business Profile and Meta Business. If any are missing, we will help recover them; this is charged at ₹600 per hour, only if needed. New accounts (Amazon Web Services, and for Plans 2 and 3, Sanity and the WhatsApp Business Platform) are created in Zenzi's name, with your card for billing.</div>
-<ol>
-  <li>The correct phone and WhatsApp number for each outlet, and which one goes in the header.</li>
-  <li>A price list, or "starting from" prices, and the duration of each service.</li>
-  <li>Photos of both salons, your team and your work, and the original logo files.</li>
-  <li>For Plans 2 and 3: a phone number for automatic WhatsApp messages that is <b>not</b> currently used on the WhatsApp app (a new number, or one we move over), and company documents for Meta's business verification.</li>
-  <li>For Plan 3: how many chairs or stylists each outlet has for each type of service, and any regular breaks or closed days.</li>
-  <li>One person on your side who can approve designs and text.</li>
-</ol>
-
-<h2>10. Terms</h2>
+<h2>4. What we need from you</h2>
+<div class="callout"><b>Access to the website.</b> WordPress administrator login, hosting control panel (cPanel or similar), domain account, Google Analytics, Search Console and Google Business Profile. The site was built by an outside company. If any login is missing, please recover it before we start; the 30 days begin once we have access.</div>
 <ul>
-  <li>Prices are in Indian Rupees and exclude GST, which is added at 18% if applicable.</li>
-  <li>The quote includes 2 rounds of design revisions. Further changes, or work outside this scope, are charged at ₹600 per hour and agreed in writing first.</li>
-  <li>Plan 1 content changes after launch (prices, offers, text) are covered by the care plan hours or charged at ₹600 per hour.</li>
-  <li>Not included: a professional photoshoot, paid advertising, an online product shop, online payments, or printed material. Each can be quoted separately.</li>
-  <li>Automatic WhatsApp messaging (Plans 2 and 3) depends on Meta approving the business account and message templates; we handle the application.</li>
-  <li>If content or approvals arrive late, the timeline moves by the same amount.</li>
-  <li>On final payment, Zenzi owns the website, its design, text, code and data, and every account login is handed over.</li>
-  <li>For 30 days after launch, any fault in our work is fixed free of charge.</li>
+  <li>The correct phone and WhatsApp number, and the booking email address, for each outlet.</li>
+  <li>"Starting from" prices and durations for each service.</li>
+  <li>Your own photos of both salons, your team and your work, plus the original logo files if available.</li>
+  <li>Confirmation that you do not sell products online, so the shop system can be removed.</li>
+  <li>One person who can approve the design and text within 2 working days.</li>
+</ul>
+
+<h2>5. Price and payment</h2>
+<div class="scroll">
+<table>
+  <tbody id="pay"></tbody>
+</table>
+</div>
+<ul>
+  <li>Fixed price for the scope in section 2, in Indian Rupees. GST is added at 18% if applicable.</li>
+  <li>Delivery within <b>30 days</b> of receiving the advance and the access listed in section 4. Delays in content or approvals extend the date by the same amount.</li>
+  <li>Includes 2 rounds of design changes. Additional work outside this scope is agreed in writing first.</li>
+  <li>A full backup of the website is taken before any change, so the site can be restored if needed.</li>
   <li>This quote is valid until 6 January 2027.</li>
 </ul>
 
-<h2>11. Acceptance</h2>
-<p>Tick your choice, sign below, and pay the 40% advance for that plan.</p>
-<div class="choice" id="choice"></div>
+<h2>6. Acceptance</h2>
+<p>To go ahead, sign below and pay the advance of <b id="adv"></b>.</p>
 <div class="sign">
   <div>For Zenzi Unisex Salon (Ecozara Initiatives Pvt Ltd)<br><span class="soft">Name, signature and date</span></div>
   <div><span id="signFrom">For the web developer</span><br><span class="soft">Name, signature and date</span></div>
@@ -290,74 +197,63 @@ tr.total td.n{color:var(--terra);font-size:17px}
 <script>
 {
   const RATE=600;
-  const C=["#7a6352","#9b5537","#1f1915"];
-  /* [work, detail, plan1 hours, plan2 hours, plan3 hours]; 0 = not included */
-  const work=[
-    ["Urgent fixes on the current site","Copied text, email link and phone numbers corrected within week 1",6,6,6],
-    ["Discovery and page plan","Content gathering, page structure, redirect plan for every existing address",8,8,8],
-    ["Design","Homepage, service, outlet and booking pages for desktop and mobile; 2 revision rounds",18,20,20],
-    ["Website build","Plan 1: fast static website with fixed content. Plans 2 and 3: React (Next.js) website with a staff admin screen for prices, offers, hours and photos",30,40,40],
-    ["Mobile contact bar and offer banner","Call, WhatsApp and Directions per outlet. Plan 1: fixed offer. Plans 2 and 3: offer staff can schedule",3,4,4],
-    ["Content writing","Original text for 16 service pages, Home, About and outlet pages",16,16,16],
-    ["Google set-up","Business details for each outlet, headings, image names, sitemap clean-up, redirects, Search Console",12,12,12],
-    ["Testing, tracking and launch","Image compression, Analytics and Meta Pixel carry-over, testing on phones, go-live",8,8,8],
-    ["Training and handover","Plan 1: handover of logins. Plans 2 and 3: 30-minute staff training and written guide",1,3,3],
-    ["“Book on WhatsApp” button","Customer picks outlet and service; WhatsApp opens with the message ready to send",3,0,0],
-    ["Booking request form","Outlet, service, preferred date and time, name and phone; spam protection",0,6,0],
-    ["WhatsApp and email notifications","Plan 2: alert to the outlet and “request received” to the customer. Plan 3: confirmations, cancellations, outlet alerts, calendar invites",0,9,15],
-    ["Booking database and API","Services, outlets, chairs, bookings and customers; secure booking API",0,0,16],
-    ["Slot engine","Free times from opening hours, holidays, durations and chairs; no double-booking",0,0,14],
-    ["Live booking flow for customers","Outlet → service → date → free slots → details → instant confirmation",0,0,10],
-    ["Staff booking dashboard","Live day view for each outlet, walk-ins, cancel and reschedule",0,0,20],
-    ["Automatic reminders","24 hours and 2 hours before; cancel and reschedule links for customers",0,0,6],
-    ["Server set-up on AWS Lightsail, Mumbai","Docker, HTTPS, Cloudflare, backups, monitoring, automatic deployments (server size grows with the plan)",5,8,12],
-    ["Booking testing","End-to-end tests, two people booking at once, load check",0,0,6]
-  ];
-  const UP12=35,UP23=85;
-  const addons=[
-    ["Google Business Profile set-up for both outlets","Photos, services, hours and booking link on Google Maps (recommended for every plan)",3600],
-    ["Automatic opening-hours sync to Google (Plans 2 and 3)","Hours and holiday closures entered once in the admin screen update Google Business Profile too",4800],
-    ["Managed database from Amazon (Plan 3)","Bookings in a separately backed-up database; running cost ≈ ₹1,350 a month extra",1200],
-    ["Photo editing and compression","Up to 60 of your photos, cropped and optimised for the web",3000],
-    ["Extra service or landing page","Each additional page, designed and written",1800]
+  /* [area, short note, changes[], hours] */
+  const scope=[
+    ["Urgent corrections","Visible on every page",[
+      "Remove the copied “Ivan Salon” text",
+      "Fix the header email link",
+      "One clear phone and WhatsApp number per outlet, everywhere on the site",
+      "Fix footer links (“Home”, copyright year) and broken page addresses"],6],
+    ["Homepage redesign","Within the Zenzi brand",[
+      "New first screen with a clear headline, the current offer and a Book button",
+      "Services section that always shows (currently hidden until animations load)",
+      "Outlets section with hours, Call, WhatsApp and Directions",
+      "Tidier testimonials, gallery and Instagram sections"],14],
+    ["Service pages","All 16 services",[
+      "One consistent, clean layout for every service page",
+      "Banner image that matches the service, in place of the shared stock photo",
+      "“Starting from” price, duration and what's included",
+      "Book button on every service page"],14],
+    ["Website text","Original copy",[
+      "New text for all 16 service pages, the homepage and About page",
+      "Consistent spelling and naming (e.g. Hair Colouring), typos corrected"],16],
+    ["Booking experience","Simpler and complete",[
+      "All 16 services, both outlets, and times from 8:30 AM to 9 PM",
+      "Past dates blocked; clear confirmation message after sending",
+      "Each request emailed to the chosen outlet, with an automatic reply to the customer",
+      "“Book on WhatsApp” option that opens a ready-to-send message to the chosen outlet (free)"],12],
+    ["Mobile experience","Most visitors use phones",[
+      "Slimmer top bar so content appears sooner",
+      "Call, WhatsApp and Directions bar fixed at the bottom of the screen",
+      "Menu, spacing and text size fixed for small screens"],8],
+    ["Outlet and contact pages","Mogappair and Avadi",[
+      "Map, opening hours, parking, phone and WhatsApp for each outlet",
+      "Contact page tidied: addresses no longer shown as headings, stray code removed from labels"],6],
+    ["Speed clean-up","Faster loading on mobile data",[
+      "Remove the unused online shop, wishlist and quick-view plugins",
+      "Keep one slideshow plugin instead of two; remove heavy animation effects",
+      "Move images off the template seller's server onto your own",
+      "Compress images, enable caching, and add the missing video backup image"],12],
+    ["Google visibility","Search and Maps",[
+      "One clear main heading on each page",
+      "Business details for each outlet that Google can read (address, hours, phone)",
+      "Descriptive image names and descriptions",
+      "Clean sitemap with only real pages; redirects for changed addresses; Search Console checked"],8],
+    ["Offers, testing and handover","",[
+      "Discount popup replaced with an offer banner your team can edit in WordPress",
+      "Testing on phones, tablets and desktop browsers",
+      "Short written guide to changing offers, prices and photos in WordPress"],9]
   ];
   const inr=n=>"₹"+n.toLocaleString("en-IN");
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const H=[0,0,0];
-  work.forEach(r=>{for(let i=0;i<3;i++)H[i]+=r[2+i]});
-  const P=H.map(h=>h*RATE);
-  const cellH=h=>h?`<td class="n">${h}</td>`:`<td class="n x">–</td>`;
-  document.getElementById("matrix").innerHTML=work.map(r=>`<tr><td><b>${esc(r[0])}</b><small>${esc(r[1])}</small></td>${cellH(r[2])}${cellH(r[3])}${cellH(r[4])}</tr>`).join("")+
-    `<tr class="sub"><td>Total hours</td>${H.map(h=>`<td class="n">${h}</td>`).join("")}</tr>`+
-    `<tr class="total"><td>Total price (excluding GST)</td>${P.map(p=>`<td class="n">${inr(p)}</td>`).join("")}</tr>`;
-  document.getElementById("upgrade").textContent=`Upgrade later if you start smaller: Plan 1 → Plan 2 costs ${inr(UP12*RATE)} (${UP12} hours); Plan 2 → Plan 3 costs ${inr(UP23*RATE)} (${UP23} hours). Most of the earlier work is reused.`;
-  const split=t=>{const a=Math.round(t*.4),b=Math.round(t*.3);return[a,b,t-a-b]};
-  const names=["Plan 1 · Static","Plan 2 · Dynamic","Plan 3 · Dynamic + booking admin"];
-  document.getElementById("pays").innerHTML=P.map((t,i)=>{const[a,b,c]=split(t);return `<p style="margin:12px 0 0;font-weight:700">${names[i]}: ${inr(t)}</p><div class="pay"><div style="flex:40;background:${C[i]}">40% · ${inr(a)}</div><div style="flex:30;background:#be9878">30% · ${inr(b)}</div><div style="flex:30;background:#5d5249">30% · ${inr(c)}</div></div>`}).join("");
-  const cmp=[
-    ["New website, Google set-up, mobile contact buttons",1,1,1],
-    ["Staff can change prices, offers, hours and photos themselves",0,1,1],
-    ["How customers book","WhatsApp chat","Booking request","Live slots"],
-    ["Outlet notified of every booking","By WhatsApp chat","WhatsApp + email","WhatsApp + email + dashboard"],
-    ["Customer gets an automatic message",0,"“Request received”","Confirmation"],
-    ["Booking confirmed instantly, no double-bookings",0,0,1],
-    ["Automatic reminders 24 h and 2 h before",0,0,1],
-    ["Customer can cancel or reschedule by link",0,0,1],
-    ["Staff admin to manage bookings and walk-ins",0,0,1],
-    ["Booking history saved for reports",0,0,1],
-    ["Who confirms the booking","Staff, in WhatsApp","Staff, by call or WhatsApp","Automatic"],
-    ["Server","Lightsail, smallest","Lightsail 1 GB","Lightsail 2 GB + database"]
-  ];
-  const cell=v=>v===1?`<td class="c y">✓</td>`:v===0?`<td class="c x">–</td>`:`<td class="c">${esc(v)}</td>`;
-  document.getElementById("compare").innerHTML=cmp.map(r=>`<tr><td>${esc(r[0])}</td>${cell(r[1])}${cell(r[2])}${cell(r[3])}</tr>`).join("");
-  const cards=[
-    {label:"Plan 1",title:"Static website",rec:false,wk:"About 4 weeks",run:"≈ ₹600 / month",care:"from ₹2,000 / month",edit:"Through us",book:"Book on WhatsApp",best:"For the lowest cost. Prices and offers change rarely, and you are happy to send updates to us."},
-    {label:"Plan 2",title:"Dynamic website",rec:true,wk:"About 5 weeks",run:"≈ ₹1,100 / month",care:"from ₹2,500 / month",edit:"Your staff",book:"Booking request + alerts",best:"For running your own prices and offers, with booking requests arriving instantly on WhatsApp and email."},
-    {label:"Plan 3",title:"Dynamic + booking admin",rec:false,wk:"About 7 weeks",run:"≈ ₹1,900 / month",care:"from ₹3,500 / month",edit:"Your staff",book:"Real-time, staff dashboard",best:"For a fully online front desk: instant confirmed bookings, reminders and a live booking dashboard."}
-  ];
-  document.getElementById("planCards").innerHTML=cards.map((c,i)=>`<div class="plan"><div class="top" style="background:${C[i]}"><small>${c.label}${c.rec?'<span class="rec">Recommended</span>':""}</small><h3>${c.title}</h3><div class="price">${inr(P[i])}<span>+ GST, one-time</span></div></div><div class="body"><dl><dt>Prices & offers</dt><dd>${c.edit}</dd><dt>Booking</dt><dd>${c.book}</dd><dt>Timeline</dt><dd>${c.wk}</dd><dt>Running cost</dt><dd>${c.run}</dd><dt>Care plan</dt><dd>${c.care}</dd></dl><p class="soft" style="margin:0">${c.best}</p></div></div>`).join("");
-  document.getElementById("addons").innerHTML=addons.map(([t,d,a])=>`<tr><td><b>${esc(t)}</b><small>${esc(d)}</small></td><td class="n">${a.toLocaleString("en-IN")}</td></tr>`).join("");
-  document.getElementById("choice").innerHTML=P.map((t,i)=>`<span><span class="box"></span>${names[i]}: ${inr(t)} (advance ${inr(split(t)[0])})</span>`).join("")+`<span><span class="box"></span>Care plan: Essential / Growth</span>`;
+  let hrs=0;
+  const body=scope.map(([a,n,ch,h])=>{hrs+=h;return `<tr><td><div class="area">${esc(a)}${n?`<small>${esc(n)}</small>`:""}</div></td><td><ul>${ch.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></td><td class="n">${(h*RATE).toLocaleString("en-IN")}</td></tr>`}).join("");
+  const total=hrs*RATE,gst=Math.round(total*.18);
+  document.getElementById("scope").innerHTML=body+`<tr class="total"><td colspan="2">Total, fixed price (excluding GST)</td><td class="n">${inr(total)}</td></tr><tr class="gst"><td colspan="2">With GST at 18%, if applicable</td><td class="n">${inr(total+gst)}</td></tr>`;
+  document.getElementById("bigTotal").textContent=inr(total);
+  const adv=Math.round(total*.5);
+  document.getElementById("pay").innerHTML=`<tr><td>50% advance, on signing</td><td class="n">${inr(adv)}</td></tr><tr><td>50% on handover, when the revamped site is live</td><td class="n">${inr(total-adv)}</td></tr><tr class="total"><td>Total (excluding GST)</td><td class="n">${inr(total)}</td></tr>`;
+  document.getElementById("adv").textContent=inr(adv)+" (+ GST if applicable)";
   const ids=["fromName","fromPhone","fromEmail","fromGst"];
   const signFrom=()=>{const n=document.getElementById("fromName").textContent.trim();document.getElementById("signFrom").textContent=n?"For "+n:"For the web developer"};
   ids.forEach(id=>{const el=document.getElementById(id);try{const v=localStorage.getItem("zq_"+id);if(v)el.textContent=v}catch(e){}
